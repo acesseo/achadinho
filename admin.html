@@ -18,7 +18,7 @@
       padding-bottom: 90px;
     }
 
-    /* ================= TELA DE BLOQUEIO POR SENHA ================= */
+    /* ================= TELA DE LOGIN (USUÁRIO E SENHA) ================= */
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -65,21 +65,37 @@
       margin-bottom: 20px;
     }
 
-    .pass-input-wrap {
-      position: relative;
+    .login-field {
+      text-align: left;
       margin-bottom: 12px;
     }
 
-    .pass-input-wrap input {
+    .login-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .pass-input-wrap {
+      position: relative;
+    }
+
+    .login-field input {
       width: 100%;
-      padding: 12px 42px 12px 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
-      font-size: 1rem;
+      font-size: 0.98rem;
       outline: none;
     }
 
-    .pass-input-wrap input:focus {
+    .pass-input-wrap input {
+      padding-right: 42px;
+    }
+
+    .login-field input:focus {
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
@@ -99,6 +115,7 @@
     .btn-unlock {
       width: 100%;
       padding: 12px;
+      margin-top: 6px;
       border-radius: 10px;
       border: none;
       background: #2563eb;
@@ -231,13 +248,13 @@
       margin-bottom: 12px;
     }
 
-    label {
+    .field label {
       font-size: 0.82rem;
       font-weight: 700;
       color: #475569;
     }
 
-    input, select {
+    .field input, .field select {
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
@@ -246,7 +263,7 @@
       background: #ffffff;
     }
 
-    input:focus, select:focus {
+    .field input:focus, .field select:focus {
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
@@ -424,16 +441,24 @@
 </head>
 <body>
 
-  <!-- TELA DE SENHA INICIAL -->
+  <!-- TELA DE LOGIN INICIAL -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card" id="lockCard">
       <div class="lock-icon">🔒</div>
       <h2>Painel Administrativo</h2>
-      <p>Digite sua senha para gerenciar os produtos e links da vitrine.</p>
+      <p>Informe seu usuário e senha para acessar o gerenciador da vitrine.</p>
 
-      <div class="pass-input-wrap">
-        <input type="password" id="adminPassInput" placeholder="Digite a senha..." autocomplete="current-password" />
-        <button type="button" class="toggle-pass-btn" id="togglePassBtn" title="Mostrar/Ocultar senha">👁️</button>
+      <div class="login-field">
+        <label for="adminUserInput">Usuário</label>
+        <input type="text" id="adminUserInput" placeholder="Digite o usuário..." autocomplete="username" />
+      </div>
+
+      <div class="login-field">
+        <label for="adminPassInput">Senha</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="adminPassInput" placeholder="Digite a senha..." autocomplete="current-password" />
+          <button type="button" class="toggle-pass-btn" id="togglePassBtn" title="Mostrar/Ocultar senha">👁️</button>
+        </div>
       </div>
 
       <button type="button" class="btn-unlock" id="btnUnlock">Entrar no Painel</button>
@@ -584,12 +609,14 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO DA SENHA DO PAINEL (TROQUE "1234" PELA SUA SENHA PESSOAL)
+    // CREDENCIAIS DE ACESSO AO PAINEL
     // =========================================================================
-    const SENHA_ADMIN = "1234";
+    const USUARIO_ADMIN = "baby123";
+    const SENHA_ADMIN = "baby123";
 
     const lockScreen = document.getElementById("lockScreen");
     const appContent = document.getElementById("appContent");
+    const adminUserInput = document.getElementById("adminUserInput");
     const adminPassInput = document.getElementById("adminPassInput");
     const lockError = document.getElementById("lockError");
     const lockCard = document.getElementById("lockCard");
@@ -603,20 +630,23 @@
 
     function bloquearPainel() {
       sessionStorage.removeItem("vitrine_admin_unlocked");
+      adminUserInput.value = "";
       adminPassInput.value = "";
       lockError.textContent = "";
       appContent.style.display = "none";
       lockScreen.style.display = "flex";
-      adminPassInput.focus();
+      adminUserInput.focus();
     }
 
     function tentarEntrar() {
-      const digitada = adminPassInput.value;
-      if (digitada === SENHA_ADMIN) {
+      const usuarioDigitado = adminUserInput.value.trim();
+      const senhaDigitada = adminPassInput.value;
+
+      if (usuarioDigitado === USUARIO_ADMIN && senhaDigitada === SENHA_ADMIN) {
         lockError.textContent = "";
         desbloquearPainel();
       } else {
-        lockError.textContent = "Senha incorreta. Tente novamente.";
+        lockError.textContent = "Usuário ou senha incorretos. Tente novamente.";
         lockCard.classList.remove("shake");
         void lockCard.offsetWidth;
         lockCard.classList.add("shake");
@@ -625,6 +655,11 @@
     }
 
     document.getElementById("btnUnlock").addEventListener("click", tentarEntrar);
+
+    adminUserInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") adminPassInput.focus();
+    });
+
     adminPassInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") tentarEntrar();
     });
@@ -968,11 +1003,10 @@
       box.style.display = box.style.display === "none" ? "block" : "none";
     });
 
-    // Verifica se já desbloqueou nesta aba
     if (sessionStorage.getItem("vitrine_admin_unlocked") === "true") {
       desbloquearPainel();
     } else {
-      adminPassInput.focus();
+      adminUserInput.focus();
     }
   </script>
 </body>
