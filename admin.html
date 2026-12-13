@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+admin_html = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -180,7 +180,7 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: #1e293b;
-      color: #94a3b8;
+      color: #cbd5e1;
     }
 
     .badge-status.connected {
@@ -227,6 +227,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .grid-2 {
@@ -266,6 +267,13 @@
     .field input:focus, .field select:focus {
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .token-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 12px;
+      line-height: 1.4;
     }
 
     .btn {
@@ -424,7 +432,7 @@
     }
 
     .publish-status {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #e2e8f0;
     }
 
@@ -435,7 +443,7 @@
 
     @media (max-width: 720px) {
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .item-link { max-width: 160px; }
+      .item-link { max-width: 150px; }
     }
   </style>
 </head>
@@ -471,27 +479,27 @@
     <header>
       <h1>⚙️ Gerenciador da Vitrine</h1>
       <div class="header-right">
-        <span class="badge-status" id="connBadge">Desconectado do GitHub</span>
+        <span class="badge-status" id="connBadge">Carregando...</span>
         <button type="button" class="btn-lock-now" id="btnLockNow">🔒 Sair</button>
       </div>
     </header>
 
     <div class="container">
-      <!-- 1. CONEXÃO COM O GITHUB -->
+      <!-- 1. CONEXÃO COM O GITHUB (JÁ PREENCHIDO COM acesseo/achadinho) -->
       <section class="card">
         <h2>
-          <span>1. Conexão com o GitHub (salva neste navegador)</span>
+          <span>1. Conexão com o GitHub (salva neste aparelho)</span>
           <button class="btn btn-secondary" id="toggleConfigBtn" style="padding: 5px 10px; font-size: 0.8rem;">Ocultar/Mostrar</button>
         </h2>
         <div id="githubConfigBody">
           <div class="grid-4">
             <div class="field">
               <label>Usuário GitHub</label>
-              <input type="text" id="ghUser" placeholder="ex: seuusuario" />
+              <input type="text" id="ghUser" value="acesseo" />
             </div>
             <div class="field">
               <label>Nome do Repositório</label>
-              <input type="text" id="ghRepo" placeholder="ex: ofertas" />
+              <input type="text" id="ghRepo" value="achadinho" />
             </div>
             <div class="field">
               <label>Branch</label>
@@ -499,10 +507,13 @@
             </div>
             <div class="field">
               <label>Token de Acesso (PAT)</label>
-              <input type="password" id="ghToken" placeholder="ghp_... ou github_pat_..." />
+              <input type="password" id="ghToken" placeholder="Cole seu token github_pat_..." />
             </div>
           </div>
-          <button class="btn btn-primary" id="btnConnect">Conectar e Carregar Dados</button>
+          <p class="token-hint">
+            Os produtos já são carregados automaticamente. Para <strong>adicionar, editar ou excluir</strong> itens neste aparelho, cole seu Token de Acesso (PAT) uma única vez e clique abaixo:
+          </p>
+          <button class="btn btn-primary" id="btnConnect">Salvar Token e Sincronizar</button>
         </div>
       </section>
 
@@ -602,17 +613,21 @@
 
     <!-- BARRA FIXA PARA PUBLICAR NO GITHUB -->
     <div class="publish-bar">
-      <span class="publish-status" id="publishStatus">Conecte seu GitHub para começar.</span>
+      <span class="publish-status" id="publishStatus">Carregando produtos...</span>
       <button class="btn btn-success" id="btnPublishGitHub">🚀 Publicar no GitHub Agora</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CREDENCIAIS DE ACESSO AO PAINEL
+    // CREDENCIAIS DE ACESSO AO PAINEL E CONFIGURAÇÃO PADRÃO DO REPOSITÓRIO
     // =========================================================================
     const USUARIO_ADMIN = "baby123";
     const SENHA_ADMIN = "baby123";
+
+    const DEFAULT_GH_USER = "acesseo";
+    const DEFAULT_GH_REPO = "achadinho";
+    const DEFAULT_GH_BRANCH = "main";
 
     const lockScreen = document.getElementById("lockScreen");
     const appContent = document.getElementById("appContent");
@@ -698,7 +713,7 @@
     }
 
     function base64ToUtf8(base64) {
-      const binary = atob(base64.replace(/\s/g, ""));
+      const binary = atob(base64.replace(/\\s/g, ""));
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) {
         bytes[i] = binary.charCodeAt(i);
@@ -722,30 +737,71 @@
 
     function carregarConfigLocal() {
       const salvo = JSON.parse(localStorage.getItem("vitrine_gh_cfg") || "{}");
-      if (salvo.user) document.getElementById("ghUser").value = salvo.user;
-      if (salvo.repo) document.getElementById("ghRepo").value = salvo.repo;
-      if (salvo.branch) document.getElementById("ghBranch").value = salvo.branch;
-      if (salvo.token) document.getElementById("ghToken").value = salvo.token;
-      if (salvo.user && salvo.repo && salvo.token) {
+      document.getElementById("ghUser").value = salvo.user || DEFAULT_GH_USER;
+      document.getElementById("ghRepo").value = salvo.repo || DEFAULT_GH_REPO;
+      document.getElementById("ghBranch").value = salvo.branch || DEFAULT_GH_BRANCH;
+
+      if (salvo.token) {
+        document.getElementById("ghToken").value = salvo.token;
         conectarECarregar();
+      } else {
+        carregarDadosPublicos();
       }
     }
 
     function obterConfig() {
       const cfg = {
-        user: document.getElementById("ghUser").value.trim(),
-        repo: document.getElementById("ghRepo").value.trim(),
-        branch: document.getElementById("ghBranch").value.trim() || "main",
+        user: document.getElementById("ghUser").value.trim() || DEFAULT_GH_USER,
+        repo: document.getElementById("ghRepo").value.trim() || DEFAULT_GH_REPO,
+        branch: document.getElementById("ghBranch").value.trim() || DEFAULT_GH_BRANCH,
         token: document.getElementById("ghToken").value.trim()
       };
       localStorage.setItem("vitrine_gh_cfg", JSON.stringify(cfg));
       return cfg;
     }
 
+    // Carrega automaticamente todos os produtos no celular/navegador novo mesmo antes de colar o Token
+    async function carregarDadosPublicos() {
+      const { user, repo, branch } = obterConfig();
+      const badge = document.getElementById("connBadge");
+      badge.textContent = "Carregando produtos...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
+        const res = await fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github.raw+json" },
+          cache: "no-store"
+        });
+
+        if (res.ok) {
+          estadoDados = await res.json();
+        } else {
+          const localRes = await fetch(`./dados.json?t=${Date.now()}`, { cache: "no-store" });
+          if (localRes.ok) {
+            estadoDados = await localRes.json();
+          }
+        }
+
+        if (!estadoDados.convites) estadoDados.convites = {};
+        if (!Array.isArray(estadoDados.produtos)) estadoDados.produtos = [];
+
+        preencherConvites();
+        renderizarListaCategorizada();
+
+        badge.textContent = `Vitrine: ${user}/${repo} (cole o Token para editar)`;
+        badge.classList.remove("connected");
+        marcarPublicado("Produtos carregados! Cole seu Token no item 1 para publicar alterações.");
+      } catch (err) {
+        badge.textContent = "Aguardando Token";
+        renderizarListaCategorizada();
+        marcarPublicado("Cole seu Token no item 1 para conectar.");
+      }
+    }
+
     async function conectarECarregar() {
       const { user, repo, branch, token } = obterConfig();
-      if (!user || !repo || !token) {
-        alert("Preencha Usuário, Repositório e Token do GitHub.");
+      if (!token) {
+        carregarDadosPublicos();
         return;
       }
 
@@ -771,7 +827,7 @@
         }
 
         if (!res.ok) {
-          throw new Error(`Erro HTTP ${res.status}. Verifique usuário, repositório e permissões do token.`);
+          throw new Error(`Erro HTTP ${res.status}. Verifique as permissões do seu Token.`);
         }
 
         const json = await res.json();
@@ -788,9 +844,9 @@
         badge.textContent = `Conectado: ${user}/${repo}`;
         badge.classList.add("connected");
         document.getElementById("githubConfigBody").style.display = "none";
-        marcarPublicado("Dados carregados do GitHub com sucesso.");
+        marcarPublicado("Dados sincronizados com o GitHub.");
       } catch (err) {
-        badge.textContent = "Erro na conexão";
+        badge.textContent = "Erro no Token";
         badge.classList.remove("connected");
         alert(err.message);
       }
@@ -935,8 +991,12 @@
 
     document.getElementById("btnPublishGitHub").addEventListener("click", async () => {
       const { user, repo, branch, token } = obterConfig();
-      if (!user || !repo || !token) {
-        alert("Configure sua conexão com o GitHub no topo da página primeiro.");
+      if (!token) {
+        const box = document.getElementById("githubConfigBody");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("ghToken").focus();
+        alert("Para publicar alterações pelo celular, cole seu Token de Acesso (PAT) no campo 1 acima e clique novamente em Publicar.");
         return;
       }
 
@@ -952,6 +1012,23 @@
       btn.textContent = "Publicando...";
 
       try {
+        // Busca o SHA atual automaticamente caso o painel tenha sido aberto sem token inicial
+        if (!arquivoSha) {
+          const checkRes = await fetch(
+            `https://api.github.com/repos/${user}/${repo}/contents/dados.json?ref=${branch}&t=${Date.now()}`,
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.github+json"
+              }
+            }
+          );
+          if (checkRes.ok) {
+            const checkJson = await checkRes.json();
+            arquivoSha = checkJson.sha;
+          }
+        }
+
         const jsonFormatado = JSON.stringify(estadoDados, null, 2);
         const body = {
           message: "Atualiza produtos e links da vitrine via Painel Admin",
@@ -979,6 +1056,12 @@
 
         const result = await res.json();
         arquivoSha = result.content.sha;
+
+        const badge = document.getElementById("connBadge");
+        badge.textContent = `Conectado: ${user}/${repo}`;
+        badge.classList.add("connected");
+        document.getElementById("githubConfigBody").style.display = "none";
+
         marcarPublicado("✅ Publicado! O site já está atualizado em tempo real.");
       } catch (err) {
         alert("Falha ao publicar no GitHub: " + err.message);
@@ -1011,3 +1094,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("admin.html", "w", encoding="utf-8") as f:
+    f.write(admin_html)
+
+print("admin.html atualizado com sucesso!")
