@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Vitrine de Achadinhos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 90px;
+    }
+
+    /* ================= TELA DE LOGIN ================= */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fff9c4;
+      color: #2D3277;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 14px;
+    }
+
+    .lock-card h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .login-field {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .pass-input-wrap {
+      position: relative;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .pass-input-wrap input {
+      padding-right: 42px;
+    }
+
+    .login-field input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: #64748b;
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .lock-error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.25s ease;
+    }
+
+    /* ================= PAINEL PRINCIPAL ================= */
+    #appContent {
+      display: none;
+    }
+
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .badge-status.connected {
+      background: #065f46;
+      color: #a7f3d0;
+    }
+
+    .btn-lock-now {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.94rem;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .token-hint {
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-success { background: #10b981; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 10px; font-size: 0.82rem; }
+
+    .preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .preview-box img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .preview-info {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .store-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn[data-loja="mercadolivre"] { background: #FFE600; color: #2D3277; }
+    .tab-btn[data-loja="shopee"] { background: #EE4D2D; color: #ffffff; }
+    .tab-btn[data-loja="aliexpress"] { background: #E43225; color: #ffffff; }
+
+    .tab-btn.active {
+      border-color: #0f172a;
+      transform: translateY(-2px);
+    }
+
+    .category-group {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      background: #f8fafc;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .item-left img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .item-link {
+      font-size: 0.78rem;
+      color: #2563eb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .publish-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    .publish-status {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .publish-status.unsaved {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .item-link { max-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN INICIAL -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒</div>
+      <h2>Painel Administrativo</h2>
+      <p>Informe seu usuário e senha para gerenciar os achadinhos.</p>
+
+      <div class="login-field">
+        <label for="adminUserInput">Usuário</label>
+        <input type="text" id="adminUserInput" placeholder="Digite o usuário..." autocomplete="username" />
+      </div>
+
+      <div class="login-field">
+        <label for="adminPassInput">Senha</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="adminPassInput" placeholder="Digite a senha..." autocomplete="current-password" />
+          <button type="button" class="toggle-pass-btn" id="togglePassBtn" title="Mostrar/Ocultar senha">👁️</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-unlock" id="btnUnlock">Entrar no Painel</button>
+      <div class="lock-error" id="lockError"></div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PROTEGIDO DO PAINEL -->
+  <div id="appContent">
+    <header>
+      <h1>⚙️ Gerenciador de Achadinhos</h1>
+      <div class="header-right">
+        <span class="badge-status" id="connBadge">Carregando...</span>
+        <button type="button" class="btn-lock-now" id="btnLockNow">🔒 Sair</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- 1. CONEXÃO COM O GITHUB -->
+      <section class="card">
+        <h2>
+          <span>1. Conexão com o GitHub (salva neste aparelho)</span>
+          <button class="btn btn-secondary" id="toggleConfigBtn" style="padding: 5px 10px; font-size: 0.8rem;">Ocultar/Mostrar</button>
+        </h2>
+        <div id="githubConfigBody">
+          <div class="grid-4">
+            <div class="field">
+              <label>Usuário GitHub</label>
+              <input type="text" id="ghUser" value="acesseo" />
+            </div>
+            <div class="field">
+              <label>Nome do Repositório</label>
+              <input type="text" id="ghRepo" value="achadinho" />
+            </div>
+            <div class="field">
+              <label>Branch</label>
+              <input type="text" id="ghBranch" value="main" />
+            </div>
+            <div class="field">
+              <label>Token de Acesso (PAT)</label>
+              <input type="password" id="ghToken" placeholder="Cole seu token github_pat_..." />
+            </div>
+          </div>
+          <p class="token-hint">
+            Os produtos já são carregados automaticamente. Para <strong>adicionar, editar ou excluir</strong> itens neste aparelho, cole seu Token de Acesso (PAT) uma única vez e clique abaixo:
+          </p>
+          <button class="btn btn-primary" id="btnConnect">Salvar Token e Sincronizar</button>
+        </div>
+      </section>
+
+      <!-- 2. FORMULÁRIO DE PRODUTO -->
+      <section class="card" id="formCard">
+        <h2 id="formHeading">2. Adicionar Novo Achadinho</h2>
+        <input type="hidden" id="editId" value="" />
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Empresa / Loja</label>
+            <select id="prodLoja">
+              <option value="mercadolivre">Mercado Livre</option>
+              <option value="shopee">Shopee</option>
+              <option value="aliexpress">AliExpress</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Categoria</label>
+            <select id="prodCategoria">
+              <option value="Eletrônicos">Eletrônicos</option>
+              <option value="Casa">Casa</option>
+              <option value="Utensílios">Utensílios</option>
+              <option value="Ferramentas">Ferramentas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Preço (opcional — atualizado pelo robô)</label>
+            <input type="text" id="prodPreco" placeholder="Ex: R$ 149,90" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Nome do Produto</label>
+          <input type="text" id="prodTitulo" placeholder="Ex: Controle DualSense PS5 Sem Fio" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Link da Foto (Copiar endereço da imagem)</label>
+            <input type="url" id="prodImagem" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label>Seu Link de Afiliado</label>
+            <input type="url" id="prodLink" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <img id="imgPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='68' height='68'><rect width='68' height='68' fill='%23e2e8f0'/></svg>" alt="Prévia" />
+          <div class="preview-info">
+            <strong>Pré-visualização da foto:</strong><br />
+            Cole o endereço da imagem acima para conferir se ela carrega corretamente antes de salvar.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="btnSaveProduct">Adicionar à Lista</button>
+          <button class="btn btn-secondary" id="btnCancelEdit" style="display: none;">Cancelar Edição</button>
+        </div>
+      </section>
+
+      <!-- 3. PRODUTOS SEPARADOS POR EMPRESA E CATEGORIA -->
+      <section class="card">
+        <h2>3. Produtos Cadastrados por Loja e Categoria</h2>
+        <div class="store-tabs" id="adminStoreTabs">
+          <button class="tab-btn active" data-loja="mercadolivre">Mercado Livre</button>
+          <button class="tab-btn" data-loja="shopee">Shopee</button>
+          <button class="tab-btn" data-loja="aliexpress">AliExpress</button>
+        </div>
+        <div id="categorizedList"></div>
+      </section>
+
+      <!-- 4. LINKS DE CONVITE "QUER SE TORNAR AFILIADO?" -->
+      <section class="card">
+        <h2>4. Links de Convite ("Quer se tornar afiliado?" no rodapé)</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label>Convite Mercado Livre</label>
+            <input type="url" id="invML" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Convite Shopee</label>
+            <input type="url" id="invShopee" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Convite AliExpress</label>
+            <input type="url" id="invAli" placeholder="https://..." />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BARRA FIXA PARA PUBLICAR NO GITHUB -->
+    <div class="publish-bar">
+      <span class="publish-status" id="publishStatus">Carregando produtos...</span>
+      <button class="btn btn-success" id="btnPublishGitHub">🚀 Publicar no GitHub Agora</button>
+    </div>
+  </div>
+
+  <script>
+    const USUARIO_ADMIN = "baby123";
+    const SENHA_ADMIN = "baby123";
+
+    const DEFAULT_GH_USER = "acesseo";
+    const DEFAULT_GH_REPO = "achadinho";
+    const DEFAULT_GH_BRANCH = "main";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const appContent = document.getElementById("appContent");
+    const adminUserInput = document.getElementById("adminUserInput");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const lockError = document.getElementById("lockError");
+    const lockCard = document.getElementById("lockCard");
+
+    function desbloquearPainel() {
+      sessionStorage.setItem("vitrine_admin_unlocked", "true");
+      lockScreen.style.display = "none";
+      appContent.style.display = "block";
+      carregarConfigLocal();
+    }
+
+    function bloquearPainel() {
+      sessionStorage.removeItem("vitrine_admin_unlocked");
+      adminUserInput.value = "";
+      adminPassInput.value = "";
+      lockError.textContent = "";
+      appContent.style.display = "none";
+      lockScreen.style.display = "flex";
+      adminUserInput.focus();
+    }
+
+    function tentarEntrar() {
+      const usuarioDigitado = adminUserInput.value.trim();
+      const senhaDigitada = adminPassInput.value;
+
+      if (usuarioDigitado === USUARIO_ADMIN && senhaDigitada === SENHA_ADMIN) {
+        lockError.textContent = "";
+        desbloquearPainel();
+      } else {
+        lockError.textContent = "Usuário ou senha incorretos. Tente novamente.";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        adminPassInput.select();
+      }
+    }
+
+    document.getElementById("btnUnlock").addEventListener("click", tentarEntrar);
+    adminUserInput.addEventListener("keydown", (e) => { if (e.key === "Enter") adminPassInput.focus(); });
+    adminPassInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tentarEntrar(); });
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      adminPassInput.type = adminPassInput.type === "password" ? "text" : "password";
+    });
+    document.getElementById("btnLockNow").addEventListener("click", bloquearPainel);
+
+    const CATEGORIAS = ["Eletrônicos", "Casa", "Utensílios", "Ferramentas"];
+    let lojaAbaAtiva = "mercadolivre";
+    let arquivoSha = null;
+
+    let estadoDados = {
+      convites: {
+        mercadolivre: "",
+        shopee: "",
+        aliexpress: ""
+      },
+      produtos: []
+    };
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(base64) {
+      const binary = atob(base64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function marcarAlterado(msg = "Alterações pendentes — clique em Publicar no GitHub Agora.") {
+      const el = document.getElementById("publishStatus");
+      el.textContent = msg;
+      el.classList.add("unsaved");
+    }
+
+    function marcarPublicado(msg = "✅ Site atualizado no GitHub em tempo real!") {
+      const el = document.getElementById("publishStatus");
+      el.textContent = msg;
+      el.classList.remove("unsaved");
+    }
+
+    function carregarConfigLocal() {
+      const salvo = JSON.parse(localStorage.getItem("vitrine_gh_cfg") || "{}");
+      document.getElementById("ghUser").value = salvo.user || DEFAULT_GH_USER;
+      document.getElementById("ghRepo").value = salvo.repo || DEFAULT_GH_REPO;
+      document.getElementById("ghBranch").value = salvo.branch || DEFAULT_GH_BRANCH;
+
+      if (salvo.token) {
+        document.getElementById("ghToken").value = salvo.token;
+        conectarECarregar();
+      } else {
+        carregarDadosPublicos();
+      }
+    }
+
+    function obterConfig() {
+      const cfg = {
+        user: document.getElementById("ghUser").value.trim() || DEFAULT_GH_USER,
+        repo: document.getElementById("ghRepo").value.trim() || DEFAULT_GH_REPO,
+        branch: document.getElementById("ghBranch").value.trim() || DEFAULT_GH_BRANCH,
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem("vitrine_gh_cfg", JSON.stringify(cfg));
+      return cfg;
+    }
+
+    async function carregarDadosPublicos() {
+      const { user, repo, branch } = obterConfig();
+      const badge = document.getElementById("connBadge");
+      badge.textContent = "Carregando produtos...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
+        const res = await fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github.raw+json" },
+          cache: "no-store"
+        });
+
+        if (res.ok) {
+          estadoDados = await res.json();
+        } else {
+          const localRes = await fetch(`./dados.json?t=${Date.now()}`, { cache: "no-store" });
+          if (localRes.ok) {
+            estadoDados = await localRes.json();
+          }
+        }
+
+        if (!estadoDados.convites) estadoDados.convites = {};
+        if (!Array.isArray(estadoDados.produtos)) estadoDados.produtos = [];
+
+        preencherConvites();
+        renderizarListaCategorizada();
+
+        badge.textContent = `Vitrine: ${user}/${repo} (cole o Token para editar)`;
+        badge.classList.remove("connected");
+        marcarPublicado("Produtos carregados! Cole seu Token no item 1 para publicar alterações.");
+      } catch (err) {
+        badge.textContent = "Aguardando Token";
+        renderizarListaCategorizada();
+        marcarPublicado("Cole seu Token no item 1 para conectar.");
+      }
+    }
+
+    async function conectarECarregar() {
+      const { user, repo, branch, token } = obterConfig();
+      if (!token) {
+        carregarDadosPublicos();
+        return;
+      }
+
+      const badge = document.getElementById("connBadge");
+      badge.textContent = "Conectando...";
+
+      try {
+        const url = `https://api.github.com/repos/${user}/${repo}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json"
+          }
+        });
+
+        if (res.status === 404) {
+          arquivoSha = null;
+          badge.textContent = `Conectado (${user}/${repo}) — Novo dados.json será criado`;
+          badge.classList.add("connected");
+          renderizarListaCategorizada();
+          marcarAlterado("Clique em Publicar para criar o dados.json no repositório.");
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`Erro HTTP ${res.status}. Verifique as permissões do seu Token.`);
+        }
+
+        const json = await res.json();
+        arquivoSha = json.sha;
+        const conteudoTexto = base64ToUtf8(json.content);
+        estadoDados = JSON.parse(conteudoTexto);
+
+        if (!estadoDados.convites) estadoDados.convites = {};
+        if (!Array.isArray(estadoDados.produtos)) estadoDados.produtos = [];
+
+        preencherConvites();
+        renderizarListaCategorizada();
+
+        badge.textContent = `Conectado: ${user}/${repo}`;
+        badge.classList.add("connected");
+        document.getElementById("githubConfigBody").style.display = "none";
+        marcarPublicado("Dados sincronizados com o GitHub.");
+      } catch (err) {
+        badge.textContent = "Erro no Token";
+        badge.classList.remove("connected");
+        alert(err.message);
+      }
+    }
+
+    function preencherConvites() {
+      document.getElementById("invML").value = estadoDados.convites.mercadolivre || "";
+      document.getElementById("invShopee").value = estadoDados.convites.shopee || "";
+      document.getElementById("invAli").value = estadoDados.convites.aliexpress || "";
+    }
+
+    function renderizarListaCategorizada() {
+      const container = document.getElementById("categorizedList");
+
+      container.innerHTML = CATEGORIAS.map((cat) => {
+        const itens = estadoDados.produtos.filter(
+          (p) => p.loja === lojaAbaAtiva && p.categoria === cat
+        );
+
+        const corpo =
+          itens.length === 0
+            ? `<div style="padding: 12px 14px; font-size: 0.85rem; color: #94a3b8;">Nenhum produto nesta categoria.</div>`
+            : itens
+                .map(
+                  (item) => `
+                  <div class="item-row">
+                    <div class="item-left">
+                      <img src="${item.imagem || ""}" onerror="this.style.opacity='0.3'" alt="" />
+                      <div style="min-width: 0;">
+                        <div class="item-title">${item.titulo}</div>
+                        ${item.preco ? `<div class="item-meta">${item.preco}</div>` : ""}
+                        <div class="item-link">${item.link}</div>
+                      </div>
+                    </div>
+                    <div class="item-actions">
+                      <button class="btn btn-edit" onclick="editarProduto('${item.id}')">Editar</button>
+                      <button class="btn btn-danger" onclick="excluirProduto('${item.id}')">Excluir</button>
+                    </div>
+                  </div>
+                `
+                )
+                .join("");
+
+        return `
+          <div class="category-group">
+            <div class="category-header">
+              <span>${cat}</span>
+              <span>${itens.length} item(ns)</span>
+            </div>
+            ${corpo}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btnSaveProduct").addEventListener("click", () => {
+      const editId = document.getElementById("editId").value;
+      const loja = document.getElementById("prodLoja").value;
+      const categoria = document.getElementById("prodCategoria").value;
+      const preco = document.getElementById("prodPreco").value.trim();
+      const titulo = document.getElementById("prodTitulo").value.trim();
+      const imagem = document.getElementById("prodImagem").value.trim();
+      const link = document.getElementById("prodLink").value.trim();
+
+      if (!titulo || !link) {
+        alert("Preencha pelo menos o Nome do Produto e o Link de Afiliado.");
+        return;
+      }
+
+      if (editId) {
+        const idx = estadoDados.produtos.findIndex((p) => p.id === editId);
+        if (idx !== -1) {
+          const anterior = estadoDados.produtos[idx];
+          estadoDados.produtos[idx] = {
+            ...anterior,
+            id: editId,
+            loja,
+            categoria,
+            titulo,
+            imagem,
+            link,
+            preco: preco || anterior.preco || ""
+          };
+        }
+        cancelarEdicao();
+      } else {
+        const novoItem = {
+          id: String(Date.now()),
+          loja,
+          categoria,
+          titulo,
+          imagem,
+          link
+        };
+        if (preco) novoItem.preco = preco;
+        estadoDados.produtos.unshift(novoItem);
+
+        document.getElementById("prodTitulo").value = "";
+        document.getElementById("prodPreco").value = "";
+        document.getElementById("prodImagem").value = "";
+        document.getElementById("prodLink").value = "";
+      }
+
+      lojaAbaAtiva = loja;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.loja === loja);
+      });
+
+      renderizarListaCategorizada();
+      marcarAlterado();
+    });
+
+    window.editarProduto = function (id) {
+      const prod = estadoDados.produtos.find((p) => p.id === id);
+      if (!prod) return;
+
+      document.getElementById("editId").value = prod.id;
+      document.getElementById("prodLoja").value = prod.loja;
+      document.getElementById("prodCategoria").value = prod.categoria;
+      document.getElementById("prodPreco").value = prod.preco || "";
+      document.getElementById("prodTitulo").value = prod.titulo;
+      document.getElementById("prodImagem").value = prod.imagem;
+      document.getElementById("prodLink").value = prod.link;
+      document.getElementById("imgPreview").src = prod.imagem || "";
+
+      document.getElementById("formHeading").textContent = "✏️ Editando Achadinho";
+      document.getElementById("btnSaveProduct").textContent = "Salvar Alteração";
+      document.getElementById("btnCancelEdit").style.display = "inline-block";
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function cancelarEdicao() {
+      document.getElementById("editId").value = "";
+      document.getElementById("prodTitulo").value = "";
+      document.getElementById("prodPreco").value = "";
+      document.getElementById("prodImagem").value = "";
+      document.getElementById("prodLink").value = "";
+      document.getElementById("formHeading").textContent = "2. Adicionar Novo Achadinho";
+      document.getElementById("btnSaveProduct").textContent = "Adicionar à Lista";
+      document.getElementById("btnCancelEdit").style.display = "none";
+    }
+
+    document.getElementById("btnCancelEdit").addEventListener("click", cancelarEdicao);
+
+    window.excluirProduto = function (id) {
+      if (!confirm("Remover este produto da lista?")) return;
+      estadoDados.produtos = estadoDados.produtos.filter((p) => p.id !== id);
+      renderizarListaCategorizada();
+      marcarAlterado();
+    };
+
+    document.getElementById("prodImagem").addEventListener("input", (e) => {
+      document.getElementById("imgPreview").src = e.target.value.trim();
+    });
+
+    ["invML", "invShopee", "invAli"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => marcarAlterado());
+    });
+
+    document.getElementById("btnPublishGitHub").addEventListener("click", async () => {
+      const { user, repo, branch, token } = obterConfig();
+      if (!token) {
+        const box = document.getElementById("githubConfigBody");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("ghToken").focus();
+        alert("Para publicar alterações neste aparelho, cole seu Token de Acesso (PAT) no campo 1 acima e clique novamente em Publicar.");
+        return;
+      }
+
+      estadoDados.convites = {
+        mercadolivre: document.getElementById("invML").value.trim(),
+        shopee: document.getElementById("invShopee").value.trim(),
+        aliexpress: document.getElementById("invAli").value.trim()
+      };
+
+      const btn = document.getElementById("btnPublishGitHub");
+      btn.disabled = true;
+      btn.textContent = "Publicando...";
+
+      try {
+        if (!arquivoSha) {
+          const checkRes = await fetch(
+            `https://api.github.com/repos/${user}/${repo}/contents/dados.json?ref=${branch}&t=${Date.now()}`,
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.github+json"
+              }
+            }
+          );
+          if (checkRes.ok) {
+            const checkJson = await checkRes.json();
+            arquivoSha = checkJson.sha;
+          }
+        }
+
+        const jsonFormatado = JSON.stringify(estadoDados, null, 2);
+        const body = {
+          message: "Atualiza produtos e links da vitrine via Painel Admin",
+          content: utf8ToBase64(jsonFormatado),
+          branch: branch
+        };
+        if (arquivoSha) {
+          body.sha = arquivoSha;
+        }
+
+        const res = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/dados.json`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.message || `Erro HTTP ${res.status}`);
+        }
+
+        const result = await res.json();
+        arquivoSha = result.content.sha;
+
+        const badge = document.getElementById("connBadge");
+        badge.textContent = `Conectado: ${user}/${repo}`;
+        badge.classList.add("connected");
+        document.getElementById("githubConfigBody").style.display = "none";
+
+        marcarPublicado("✅ Publicado! O site já está atualizado em tempo real.");
+      } catch (err) {
+        alert("Falha ao publicar no GitHub: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Publicar no GitHub Agora";
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        lojaAbaAtiva = btn.dataset.loja;
+        renderizarListaCategorizada();
+      });
+    });
+
+    document.getElementById("btnConnect").addEventListener("click", conectarECarregar);
+    document.getElementById("toggleConfigBtn").addEventListener("click", () => {
+      const box = document.getElementById("githubConfigBody");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    if (sessionStorage.getItem("vitrine_admin_unlocked") === "true") {
+      desbloquearPainel();
+    } else {
+      adminUserInput.focus();
+    }
+  </script>
+</body>
+</html>
