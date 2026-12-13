@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+index_html = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -352,17 +352,6 @@
       font-size: 0.95rem;
     }
 
-    .aff-brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .aff-brand-left svg {
-      width: 22px;
-      height: 22px;
-    }
-
     .aff-ml { background: #FFE600; color: #2D3277; }
     .aff-shopee { background: #EE4D2D; color: #ffffff; }
     .aff-ali { background: #E62E04; color: #ffffff; }
@@ -443,7 +432,7 @@
 
   <div class="modal-overlay" id="affiliateModal">
     <div class="modal-card">
-      <button class="modal-close" id="closeAffiliateModal">&times;</button>
+      <button class="modal-close" id="closeAffiliateModal">×</button>
       <h3>Trabalhe como Afiliado</h3>
       <p>Escolha uma plataforma para se cadastrar pelo meu link de indicação:</p>
       <div class="affiliate-links-list" id="affiliateInviteList"></div>
@@ -456,11 +445,11 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO DO REPOSITÓRIO (PREENCHA UMA ÚNICA VEZ)
+    // CONFIGURAÇÃO DO REPOSITÓRIO (JÁ CONFIGURADO PARA acesseo/achadinho)
     // =========================================================================
     const GITHUB_CONFIG = {
-      usuario: "baby123",     // Ex: "seuusuario"
-      repositorio: "ofertas", // Ex: "ofertas"
+      usuario: "acesseo",
+      repositorio: "achadinho",
       branch: "main"
     };
 
@@ -539,7 +528,6 @@
 
       try {
         if (configurado) {
-          // Busca instantânea via GitHub API (sem espera de build do GitHub Pages)
           const apiUrl = `https://api.github.com/repos/${usuario}/${repositorio}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
           const res = await fetch(apiUrl, {
             headers: { Accept: "application/vnd.github.raw+json" },
@@ -555,7 +543,6 @@
         console.warn("Fallback para dados.json local:", e);
       }
 
-      // Fallback para o arquivo local do GitHub Pages
       try {
         const localRes = await fetch(`./dados.json?t=${Date.now()}`, { cache: "no-store" });
         if (localRes.ok) {
@@ -651,7 +638,7 @@
                rel="noopener noreferrer"
                ${!valido ? `onclick="event.preventDefault(); alert('Link de convite ainda não cadastrado.');"` : ""}>
               <span>${b.nome}</span>
-              <span>Cadastrar &rarr;</span>
+              <span>Cadastrar →</span>
             </a>
           `;
         })
@@ -702,3 +689,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("index.html gerado com sucesso!")
