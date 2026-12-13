@@ -18,6 +18,124 @@
       padding-bottom: 90px;
     }
 
+    /* ================= TELA DE BLOQUEIO POR SENHA ================= */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 14px;
+    }
+
+    .lock-card h2 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .pass-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .pass-input-wrap input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .pass-input-wrap input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: #64748b;
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-unlock:hover {
+      background: #1d4ed8;
+    }
+
+    .lock-error {
+      color: #dc2626;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.25s ease;
+    }
+
+    /* ================= PAINEL PRINCIPAL ================= */
+    #appContent {
+      display: none;
+    }
+
     header {
       background: #0f172a;
       color: #ffffff;
@@ -33,6 +151,13 @@
       font-size: 1.2rem;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .badge-status {
       font-size: 0.8rem;
       padding: 5px 12px;
@@ -44,6 +169,21 @@
     .badge-status.connected {
       background: #065f46;
       color: #a7f3d0;
+    }
+
+    .btn-lock-now {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-lock-now:hover {
+      background: #475569;
     }
 
     .container {
@@ -128,7 +268,6 @@
     .btn-danger { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.8rem; }
     .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 10px; font-size: 0.8rem; }
 
-    /* Prévia de imagem ao vivo */
     .preview-box {
       display: flex;
       align-items: center;
@@ -154,7 +293,6 @@
       color: #64748b;
     }
 
-    /* Abas de visualização por loja */
     .store-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -181,7 +319,6 @@
       transform: translateY(-2px);
     }
 
-    /* Grupos de categorias dentro da loja */
     .category-group {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -253,7 +390,6 @@
       flex-shrink: 0;
     }
 
-    /* Barra fixa inferior de publicação */
     .publish-bar {
       position: fixed;
       bottom: 0;
@@ -288,144 +424,220 @@
 </head>
 <body>
 
-  <header>
-    <h1>⚙️ Gerenciador da Vitrine</h1>
-    <span class="badge-status" id="connBadge">Desconectado do GitHub</span>
-  </header>
+  <!-- TELA DE SENHA INICIAL -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒</div>
+      <h2>Painel Administrativo</h2>
+      <p>Digite sua senha para gerenciar os produtos e links da vitrine.</p>
 
-  <div class="container">
-
-    <!-- 1. CONEXÃO COM O GITHUB -->
-    <section class="card">
-      <h2>
-        <span>1. Conexão com o GitHub (salva neste navegador)</span>
-        <button class="btn btn-secondary" id="toggleConfigBtn" style="padding: 5px 10px; font-size: 0.8rem;">Ocultar/Mostrar</button>
-      </h2>
-      <div id="githubConfigBody">
-        <div class="grid-4">
-          <div class="field">
-            <label>Usuário GitHub</label>
-            <input type="text" id="ghUser" placeholder="ex: seuusuario" />
-          </div>
-          <div class="field">
-            <label>Nome do Repositório</label>
-            <input type="text" id="ghRepo" placeholder="ex: ofertas" />
-          </div>
-          <div class="field">
-            <label>Branch</label>
-            <input type="text" id="ghBranch" value="main" />
-          </div>
-          <div class="field">
-            <label>Token de Acesso (PAT)</label>
-            <input type="password" id="ghToken" placeholder="ghp_... ou github_pat_..." />
-          </div>
-        </div>
-        <button class="btn btn-primary" id="btnConnect">Conectar e Carregar Dados</button>
-      </div>
-    </section>
-
-    <!-- 2. FORMULÁRIO DE PRODUTO -->
-    <section class="card" id="formCard">
-      <h2 id="formHeading">2. Adicionar Novo Produto</h2>
-      <input type="hidden" id="editId" value="" />
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Empresa / Loja</label>
-          <select id="prodLoja">
-            <option value="mercadolivre">Mercado Livre</option>
-            <option value="shopee">Shopee</option>
-            <option value="aliexpress">AliExpress</option>
-            <option value="amazon">Amazon</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Categoria</label>
-          <select id="prodCategoria">
-            <option value="Eletrônicos">Eletrônicos</option>
-            <option value="Casa">Casa</option>
-            <option value="Utensílios">Utensílios</option>
-            <option value="Ferramentas">Ferramentas</option>
-          </select>
-        </div>
+      <div class="pass-input-wrap">
+        <input type="password" id="adminPassInput" placeholder="Digite a senha..." autocomplete="current-password" />
+        <button type="button" class="toggle-pass-btn" id="togglePassBtn" title="Mostrar/Ocultar senha">👁️</button>
       </div>
 
-      <div class="field">
-        <label>Nome do Produto</label>
-        <input type="text" id="prodTitulo" placeholder="Ex: Controle DualSense PS5 Sem Fio" />
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Link da Foto (Copiar endereço da imagem)</label>
-          <input type="url" id="prodImagem" placeholder="https://..." />
-        </div>
-
-        <div class="field">
-          <label>Seu Link de Afiliado</label>
-          <input type="url" id="prodLink" placeholder="https://..." />
-        </div>
-      </div>
-
-      <div class="preview-box">
-        <img id="imgPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='68' height='68'><rect width='68' height='68' fill='%23e2e8f0'/></svg>" alt="Prévia" />
-        <div class="preview-info">
-          <strong>Pré-visualização da foto:</strong><br />
-          Cole o endereço da imagem acima para conferir se ela carrega corretamente antes de salvar.
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 10px;">
-        <button class="btn btn-primary" id="btnSaveProduct">Adicionar à Lista</button>
-        <button class="btn btn-secondary" id="btnCancelEdit" style="display: none;">Cancelar Edição</button>
-      </div>
-    </section>
-
-    <!-- 3. PRODUTOS SEPARADOS POR EMPRESA E CATEGORIA -->
-    <section class="card">
-      <h2>3. Produtos Cadastrados por Loja e Categoria</h2>
-      <div class="store-tabs" id="adminStoreTabs">
-        <button class="tab-btn active" data-loja="mercadolivre">Mercado Livre</button>
-        <button class="tab-btn" data-loja="shopee">Shopee</button>
-        <button class="tab-btn" data-loja="aliexpress">AliExpress</button>
-        <button class="tab-btn" data-loja="amazon">Amazon</button>
-      </div>
-      <div id="categorizedList"></div>
-    </section>
-
-    <!-- 4. LINKS DE CONVITE "QUER SE TORNAR AFILIADO?" -->
-    <section class="card">
-      <h2>4. Links de Convite ("Quer se tornar afiliado?")</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label>Convite Mercado Livre</label>
-          <input type="url" id="invML" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label>Convite Shopee</label>
-          <input type="url" id="invShopee" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label>Convite AliExpress</label>
-          <input type="url" id="invAli" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label>Convite Amazon</label>
-          <input type="url" id="invAmazon" placeholder="https://..." />
-        </div>
-      </div>
-    </section>
-
+      <button type="button" class="btn-unlock" id="btnUnlock">Entrar no Painel</button>
+      <div class="lock-error" id="lockError"></div>
+    </div>
   </div>
 
-  <!-- BARRA FIXA PARA PUBLICAR NO GITHUB -->
-  <div class="publish-bar">
-    <span class="publish-status" id="publishStatus">Conecte seu GitHub para começar.</span>
-    <button class="btn btn-success" id="btnPublishGitHub">🚀 Publicar no GitHub Agora</button>
+  <!-- CONTEÚDO PROTEGIDO DO PAINEL -->
+  <div id="appContent">
+    <header>
+      <h1>⚙️ Gerenciador da Vitrine</h1>
+      <div class="header-right">
+        <span class="badge-status" id="connBadge">Desconectado do GitHub</span>
+        <button type="button" class="btn-lock-now" id="btnLockNow">🔒 Sair</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- 1. CONEXÃO COM O GITHUB -->
+      <section class="card">
+        <h2>
+          <span>1. Conexão com o GitHub (salva neste navegador)</span>
+          <button class="btn btn-secondary" id="toggleConfigBtn" style="padding: 5px 10px; font-size: 0.8rem;">Ocultar/Mostrar</button>
+        </h2>
+        <div id="githubConfigBody">
+          <div class="grid-4">
+            <div class="field">
+              <label>Usuário GitHub</label>
+              <input type="text" id="ghUser" placeholder="ex: seuusuario" />
+            </div>
+            <div class="field">
+              <label>Nome do Repositório</label>
+              <input type="text" id="ghRepo" placeholder="ex: ofertas" />
+            </div>
+            <div class="field">
+              <label>Branch</label>
+              <input type="text" id="ghBranch" value="main" />
+            </div>
+            <div class="field">
+              <label>Token de Acesso (PAT)</label>
+              <input type="password" id="ghToken" placeholder="ghp_... ou github_pat_..." />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnConnect">Conectar e Carregar Dados</button>
+        </div>
+      </section>
+
+      <!-- 2. FORMULÁRIO DE PRODUTO -->
+      <section class="card" id="formCard">
+        <h2 id="formHeading">2. Adicionar Novo Produto</h2>
+        <input type="hidden" id="editId" value="" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Empresa / Loja</label>
+            <select id="prodLoja">
+              <option value="mercadolivre">Mercado Livre</option>
+              <option value="shopee">Shopee</option>
+              <option value="aliexpress">AliExpress</option>
+              <option value="amazon">Amazon</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Categoria</label>
+            <select id="prodCategoria">
+              <option value="Eletrônicos">Eletrônicos</option>
+              <option value="Casa">Casa</option>
+              <option value="Utensílios">Utensílios</option>
+              <option value="Ferramentas">Ferramentas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Nome do Produto</label>
+          <input type="text" id="prodTitulo" placeholder="Ex: Controle DualSense PS5 Sem Fio" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Link da Foto (Copiar endereço da imagem)</label>
+            <input type="url" id="prodImagem" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label>Seu Link de Afiliado</label>
+            <input type="url" id="prodLink" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <img id="imgPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='68' height='68'><rect width='68' height='68' fill='%23e2e8f0'/></svg>" alt="Prévia" />
+          <div class="preview-info">
+            <strong>Pré-visualização da foto:</strong><br />
+            Cole o endereço da imagem acima para conferir se ela carrega corretamente antes de salvar.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="btnSaveProduct">Adicionar à Lista</button>
+          <button class="btn btn-secondary" id="btnCancelEdit" style="display: none;">Cancelar Edição</button>
+        </div>
+      </section>
+
+      <!-- 3. PRODUTOS SEPARADOS POR EMPRESA E CATEGORIA -->
+      <section class="card">
+        <h2>3. Produtos Cadastrados por Loja e Categoria</h2>
+        <div class="store-tabs" id="adminStoreTabs">
+          <button class="tab-btn active" data-loja="mercadolivre">Mercado Livre</button>
+          <button class="tab-btn" data-loja="shopee">Shopee</button>
+          <button class="tab-btn" data-loja="aliexpress">AliExpress</button>
+          <button class="tab-btn" data-loja="amazon">Amazon</button>
+        </div>
+        <div id="categorizedList"></div>
+      </section>
+
+      <!-- 4. LINKS DE CONVITE "QUER SE TORNAR AFILIADO?" -->
+      <section class="card">
+        <h2>4. Links de Convite ("Quer se tornar afiliado?")</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label>Convite Mercado Livre</label>
+            <input type="url" id="invML" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Convite Shopee</label>
+            <input type="url" id="invShopee" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Convite AliExpress</label>
+            <input type="url" id="invAli" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Convite Amazon</label>
+            <input type="url" id="invAmazon" placeholder="https://..." />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BARRA FIXA PARA PUBLICAR NO GITHUB -->
+    <div class="publish-bar">
+      <span class="publish-status" id="publishStatus">Conecte seu GitHub para começar.</span>
+      <button class="btn btn-success" id="btnPublishGitHub">🚀 Publicar no GitHub Agora</button>
+    </div>
   </div>
 
   <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DA SENHA DO PAINEL (TROQUE "1234" PELA SUA SENHA PESSOAL)
+    // =========================================================================
+    const SENHA_ADMIN = "1234";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const appContent = document.getElementById("appContent");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const lockError = document.getElementById("lockError");
+    const lockCard = document.getElementById("lockCard");
+
+    function desbloquearPainel() {
+      sessionStorage.setItem("vitrine_admin_unlocked", "true");
+      lockScreen.style.display = "none";
+      appContent.style.display = "block";
+      carregarConfigLocal();
+    }
+
+    function bloquearPainel() {
+      sessionStorage.removeItem("vitrine_admin_unlocked");
+      adminPassInput.value = "";
+      lockError.textContent = "";
+      appContent.style.display = "none";
+      lockScreen.style.display = "flex";
+      adminPassInput.focus();
+    }
+
+    function tentarEntrar() {
+      const digitada = adminPassInput.value;
+      if (digitada === SENHA_ADMIN) {
+        lockError.textContent = "";
+        desbloquearPainel();
+      } else {
+        lockError.textContent = "Senha incorreta. Tente novamente.";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        adminPassInput.select();
+      }
+    }
+
+    document.getElementById("btnUnlock").addEventListener("click", tentarEntrar);
+    adminPassInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tentarEntrar();
+    });
+
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      adminPassInput.type = adminPassInput.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("btnLockNow").addEventListener("click", bloquearPainel);
+
+    // =========================================================================
+    // LÓGICA DO PAINEL GERENCIADOR
+    // =========================================================================
     const CATEGORIAS = ["Eletrônicos", "Casa", "Utensílios", "Ferramentas"];
     let lojaAbaAtiva = "mercadolivre";
     let arquivoSha = null;
@@ -441,7 +653,6 @@
       produtos: []
     };
 
-    // Utilitários Base64 com suporte total a acentos UTF-8
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = "";
@@ -474,7 +685,6 @@
       el.classList.remove("unsaved");
     }
 
-    // Salvar/Carregar credenciais no navegador
     function carregarConfigLocal() {
       const salvo = JSON.parse(localStorage.getItem("vitrine_gh_cfg") || "{}");
       if (salvo.user) document.getElementById("ghUser").value = salvo.user;
@@ -601,7 +811,6 @@
       }).join("");
     }
 
-    // Adicionar ou salvar edição de produto
     document.getElementById("btnSaveProduct").addEventListener("click", () => {
       const editId = document.getElementById("editId").value;
       const loja = document.getElementById("prodLoja").value;
@@ -635,7 +844,6 @@
         document.getElementById("prodLink").value = "";
       }
 
-      // Muda automaticamente para a aba da loja onde o produto foi salvo
       lojaAbaAtiva = loja;
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.loja === loja);
@@ -682,17 +890,14 @@
       marcarAlterado();
     };
 
-    // Pré-visualização ao vivo da foto
     document.getElementById("prodImagem").addEventListener("input", (e) => {
       document.getElementById("imgPreview").src = e.target.value.trim();
     });
 
-    // Monitorar edição nos links de convite
     ["invML", "invShopee", "invAli", "invAmazon"].forEach((id) => {
       document.getElementById(id).addEventListener("input", () => marcarAlterado());
     });
 
-    // Publicar no GitHub via API REST
     document.getElementById("btnPublishGitHub").addEventListener("click", async () => {
       const { user, repo, branch, token } = obterConfig();
       if (!user || !repo || !token) {
@@ -748,7 +953,6 @@
       }
     });
 
-    // Abas de lojas no Admin
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -764,7 +968,12 @@
       box.style.display = box.style.display === "none" ? "block" : "none";
     });
 
-    carregarConfigLocal();
+    // Verifica se já desbloqueou nesta aba
+    if (sessionStorage.getItem("vitrine_admin_unlocked") === "true") {
+      desbloquearPainel();
+    } else {
+      adminPassInput.focus();
+    }
   </script>
 </body>
 </html>
