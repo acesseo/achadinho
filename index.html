@@ -12,7 +12,6 @@
       --text-muted: #6b7280;
       --border-color: #e5e7eb;
 
-      /* Cores dinâmicas da loja ativa (inicia com Mercado Livre) */
       --brand-primary: #FFE600;
       --brand-secondary: #2D3277;
       --brand-btn-bg: #3483FA;
@@ -25,7 +24,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
@@ -36,11 +35,10 @@
       flex-direction: column;
     }
 
-    /* Cabeçalho Principal */
     header {
       background: #111827;
       color: #ffffff;
-      padding: 20px 16px 24px;
+      padding: 20px 16px 26px;
       text-align: center;
     }
 
@@ -61,7 +59,6 @@
       margin-bottom: 16px;
     }
 
-    /* Botão "Quer se tornar afiliado?" */
     .btn-affiliate-invite {
       display: inline-flex;
       align-items: center;
@@ -75,15 +72,13 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn-affiliate-invite:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
     }
 
-    /* Seletor das 4 Lojas */
     .stores-wrapper {
       max-width: 1100px;
       margin: -18px auto 0;
@@ -118,23 +113,10 @@
       flex-shrink: 0;
     }
 
-    /* Cores oficiais nos botões de cada marca */
-    .store-btn[data-store="mercadolivre"] {
-      background-color: #FFE600;
-      color: #2D3277;
-    }
-    .store-btn[data-store="shopee"] {
-      background-color: #EE4D2D;
-      color: #ffffff;
-    }
-    .store-btn[data-store="aliexpress"] {
-      background-color: #E62E04;
-      color: #ffffff;
-    }
-    .store-btn[data-store="amazon"] {
-      background-color: #232F3E;
-      color: #FF9900;
-    }
+    .store-btn[data-store="mercadolivre"] { background: #FFE600; color: #2D3277; }
+    .store-btn[data-store="shopee"] { background: #EE4D2D; color: #ffffff; }
+    .store-btn[data-store="aliexpress"] { background: #E62E04; color: #ffffff; }
+    .store-btn[data-store="amazon"] { background: #232F3E; color: #FF9900; }
 
     .store-btn.active {
       transform: translateY(-3px);
@@ -142,7 +124,6 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
-    /* Faixa da Loja Ativa e Fluxo de Categorias */
     main {
       max-width: 1100px;
       margin: 20px auto 40px;
@@ -166,24 +147,17 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .brand-banner-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-banner-info h2 {
+    .brand-banner h2 {
       font-size: 1.25rem;
       font-weight: 800;
     }
 
-    .brand-banner-info span {
+    .brand-banner span {
       font-size: 0.85rem;
       opacity: 0.9;
       display: block;
     }
 
-    /* Barra de Busca */
     .search-box {
       flex: 1;
       min-width: 220px;
@@ -201,7 +175,6 @@
       color: #111827;
     }
 
-    /* Abas de Categorias dentro da Empresa */
     .categories-bar {
       display: flex;
       gap: 8px;
@@ -223,17 +196,12 @@
       transition: all 0.2s ease;
     }
 
-    .cat-btn:hover {
-      border-color: var(--brand-btn-bg);
-    }
-
     .cat-btn.active {
       background-color: var(--brand-btn-bg);
       color: var(--brand-btn-text);
       border-color: var(--brand-btn-bg);
     }
 
-    /* Grade de Produtos */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -308,11 +276,6 @@
       font-size: 0.9rem;
       background-color: var(--brand-btn-bg);
       color: var(--brand-btn-text);
-      transition: opacity 0.2s ease;
-    }
-
-    .product-cta:hover {
-      opacity: 0.9;
     }
 
     .empty-state {
@@ -325,7 +288,6 @@
       border: 1px dashed var(--border-color);
     }
 
-    /* Modal "Quer se tornar afiliado?" */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -349,12 +311,6 @@
       padding: 24px;
       position: relative;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
-      animation: popIn 0.2s ease;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.95); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
     }
 
     .modal-close {
@@ -371,7 +327,6 @@
     .modal-card h3 {
       font-size: 1.25rem;
       margin-bottom: 6px;
-      color: #111827;
     }
 
     .modal-card p {
@@ -395,11 +350,6 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 0.95rem;
-      transition: transform 0.15s ease;
-    }
-
-    .aff-brand-link:hover {
-      transform: translateX(4px);
     }
 
     .aff-brand-left {
@@ -409,8 +359,8 @@
     }
 
     .aff-brand-left svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
     }
 
     .aff-ml { background: #FFE600; color: #2D3277; }
@@ -418,7 +368,6 @@
     .aff-ali { background: #E62E04; color: #ffffff; }
     .aff-amazon { background: #232F3E; color: #FF9900; }
 
-    /* Rodapé */
     footer {
       background: #111827;
       color: #9ca3af;
@@ -429,16 +378,9 @@
     }
 
     @media (max-width: 720px) {
-      .stores-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .product-img-wrap {
-        height: 150px;
-      }
+      .stores-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-img-wrap { height: 150px; }
     }
   </style>
 </head>
@@ -454,51 +396,39 @@
     </div>
   </header>
 
-  <!-- Botões das 4 Empresas -->
   <div class="stores-wrapper">
     <div class="stores-grid">
       <button class="store-btn active" data-store="mercadolivre">
-        <!-- Ícone Mercado Livre -->
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5l-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z"/></svg>
         Mercado Livre
       </button>
-
       <button class="store-btn" data-store="shopee">
-        <!-- Ícone Sacola Shopee -->
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm1.5 11.5c0 1.38-1.12 2.5-2.5 2.5h-1v-1.5h1c.55 0 1-.45 1-1s-.45-1-1-1h-1c-1.38 0-2.5-1.12-2.5-2.5S8.62 9.5 10 9.5h1V11h-1c-.55 0-1 .45-1 1s.45 1 1 1h1c1.38 0 2.5 1.12 2.5 2.5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z"/></svg>
         Shopee
       </button>
-
       <button class="store-btn" data-store="aliexpress">
-        <!-- Ícone AliExpress -->
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2h4v2h-4V5zm2 11l-4-4h3V9h2v3h3l-4 4z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2h4v2h-4V5z"/></svg>
         AliExpress
       </button>
-
       <button class="store-btn" data-store="amazon">
-        <!-- Ícone Seta/Sorriso Amazon -->
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.58C16.56 16.05 14.12 16.8 11.7 16.8c-3.32 0-6.31-1.23-8.57-3.27-.18-.16-.02-.38.2-.26 2.44 1.42 5.46 2.27 8.58 2.27 2.1 0 4.41-.44 6.53-1.34.32-.14.59.21.28.38zm.79-.9c-.24-.31-1.58-.15-2.18-.07-.18.02-.21-.14-.05-.25 1.07-.75 2.82-.53 3.02-.28.2.25-.05 2.01-1.05 2.85-.15.13-.3.06-.23-.11.22-.56.73-1.83.49-2.14zM14.5 10.5c0 1.24-.97 2.25-2.25 2.25S10 11.74 10 10.5s.97-2.25 2.25-2.25 2.25 1.01 2.25 2.25z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.58C16.56 16.05 14.12 16.8 11.7 16.8c-3.32 0-6.31-1.23-8.57-3.27-.18-.16-.02-.38.2-.26 2.44 1.42 5.46 2.27 8.58 2.27 2.1 0 4.41-.44 6.53-1.34.32-.14.59.21.28.38z"/></svg>
         Amazon
       </button>
     </div>
   </div>
 
   <main>
-    <!-- Banner Dinâmico da Marca Selecionada -->
-    <section class="brand-banner" id="brandBanner">
-      <div class="brand-banner-info">
-        <div>
-          <h2 id="bannerTitle">Ofertas Mercado Livre</h2>
-          <span id="bannerSubtitle">Selecione uma categoria abaixo para filtrar os produtos</span>
-        </div>
+    <section class="brand-banner">
+      <div>
+        <h2 id="bannerTitle">Ofertas Mercado Livre</h2>
+        <span>Selecione uma categoria abaixo para filtrar os produtos</span>
       </div>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Buscar produto nesta loja..." />
       </div>
     </section>
 
-    <!-- Fluxo de Categorias dentro da Empresa -->
-    <nav class="categories-bar" id="categoriesBar">
+    <nav class="categories-bar">
       <button class="cat-btn active" data-category="Todos">Todos</button>
       <button class="cat-btn" data-category="Eletrônicos">Eletrônicos</button>
       <button class="cat-btn" data-category="Casa">Casa</button>
@@ -506,20 +436,17 @@
       <button class="cat-btn" data-category="Ferramentas">Ferramentas</button>
     </nav>
 
-    <!-- Vitrine de Produtos -->
-    <section class="products-grid" id="productsGrid"></section>
+    <section class="products-grid" id="productsGrid">
+      <div class="empty-state">Carregando ofertas...</div>
+    </section>
   </main>
 
-  <!-- Modal "Quer se tornar afiliado?" -->
   <div class="modal-overlay" id="affiliateModal">
     <div class="modal-card">
-      <button class="modal-close" id="closeAffiliateModal" aria-label="Fechar">×</button>
+      <button class="modal-close" id="closeAffiliateModal">&times;</button>
       <h3>Trabalhe como Afiliado</h3>
-      <p>Escolha uma das plataformas abaixo para se cadastrar através do meu link de indicação:</p>
-
-      <div class="affiliate-links-list" id="affiliateInviteList">
-        <!-- Os botões com marcas e links são gerados pelo bloco de configuração abaixo -->
-      </div>
+      <p>Escolha uma plataforma para se cadastrar pelo meu link de indicação:</p>
+      <div class="affiliate-links-list" id="affiliateInviteList"></div>
     </div>
   </div>
 
@@ -529,146 +456,14 @@
 
   <script>
     // =========================================================================
-    // 1. ÁREA DE EDIÇÃO FÁCIL: LINKS DE CONVITE DE AFILIADO
-    // Substitua "Atualizar o codigo aqui" pelo seu link de indicação de cada loja
+    // CONFIGURAÇÃO DO REPOSITÓRIO (PREENCHA UMA ÚNICA VEZ)
     // =========================================================================
-    const LINKS_CONVITE_AFILIADO = {
-      mercadolivre: "Atualizar o codigo aqui",
-      shopee: "Atualizar o codigo aqui",
-      aliexpress: "Atualizar o codigo aqui",
-      amazon: "Atualizar o codigo aqui"
+    const GITHUB_CONFIG = {
+      usuario: "Atualizar o codigo aqui",     // Ex: "seuusuario"
+      repositorio: "Atualizar o codigo aqui", // Ex: "ofertas"
+      branch: "main"
     };
 
-    // =========================================================================
-    // 2. ÁREA DE EDIÇÃO FÁCIL: LISTA DE PRODUTOS
-    // Lojas aceitas: "mercadolivre", "shopee", "aliexpress", "amazon"
-    // Categorias aceitas: "Eletrônicos", "Casa", "Utensílios", "Ferramentas"
-    // =========================================================================
-    const PRODUTOS = [
-      // --- MERCADO LIVRE ---
-      {
-        loja: "mercadolivre",
-        categoria: "Eletrônicos",
-        titulo: "Controle Sem Fio DualSense PS5 Branco",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "mercadolivre",
-        categoria: "Casa",
-        titulo: "Fita LED RGB Inteligente Wi-Fi 5 Metros",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "mercadolivre",
-        categoria: "Utensílios",
-        titulo: "Garrafa Térmica Inox 1 Litro Parede Dupla",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "mercadolivre",
-        categoria: "Ferramentas",
-        titulo: "Parafusadeira e Furadeira Sem Fio 12V com Maleta",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-
-      // --- SHOPEE ---
-      {
-        loja: "shopee",
-        categoria: "Eletrônicos",
-        titulo: "Base Carregadora Dupla para Controles + Grips",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "shopee",
-        categoria: "Casa",
-        titulo: "Luminária de Mesa LED Setup Gamer",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "shopee",
-        categoria: "Utensílios",
-        titulo: "Mini Processador Triturador Elétrico USB",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "shopee",
-        categoria: "Ferramentas",
-        titulo: "Kit Chaves de Precisão Magnéticas 115 em 1",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-
-      // --- ALIEXPRESS ---
-      {
-        loja: "aliexpress",
-        categoria: "Eletrônicos",
-        titulo: "Controle Hall Effect Sem Drift Multiplataforma",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "aliexpress",
-        categoria: "Casa",
-        titulo: "Barra de Luz Monitor Light Bar USB",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "aliexpress",
-        categoria: "Utensílios",
-        titulo: "Organizador de Cabos Magnético para Mesa",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "aliexpress",
-        categoria: "Ferramentas",
-        titulo: "Multímetro Digital Inteligente Automático",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-
-      // --- AMAZON ---
-      {
-        loja: "amazon",
-        categoria: "Eletrônicos",
-        titulo: "Console PlayStation 5 Slim 1TB",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "amazon",
-        categoria: "Casa",
-        titulo: "Echo Pop Smart Speaker com Alexa",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "amazon",
-        categoria: "Utensílios",
-        titulo: "Kit Potes Herméticos Organizadores",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      },
-      {
-        loja: "amazon",
-        categoria: "Ferramentas",
-        titulo: "Jogo de Ferramentas Manuais 110 Peças",
-        imagem: "Atualizar o codigo aqui",
-        link: "Atualizar o codigo aqui"
-      }
-    ];
-
-    // =========================================================================
-    // 3. LÓGICA DO SITE (NÃO PRECISA ALTERAR DAQUI PARA BAIXO)
-    // =========================================================================
     const TEMAS_LOJAS = {
       mercadolivre: {
         nome: "Mercado Livre",
@@ -717,10 +512,14 @@
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
           <rect width="300" height="300" fill="#f3f4f6"/>
-          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="15" font-weight="bold">Foto do Produto</text>
-          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">Atualizar o codigo aqui</text>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="14" font-weight="bold">Sem Foto</text>
         </svg>`
       );
+
+    let dadosLoja = {
+      convites: {},
+      produtos: []
+    };
 
     let lojaAtual = "mercadolivre";
     let categoriaAtual = "Todos";
@@ -729,6 +528,45 @@
     const productsGrid = document.getElementById("productsGrid");
     const bannerTitle = document.getElementById("bannerTitle");
     const searchInput = document.getElementById("searchInput");
+
+    async function carregarDadosEmTempoReal() {
+      const { usuario, repositorio, branch } = GITHUB_CONFIG;
+      const configurado =
+        usuario &&
+        repositorio &&
+        usuario !== "Atualizar o codigo aqui" &&
+        repositorio !== "Atualizar o codigo aqui";
+
+      try {
+        if (configurado) {
+          // Busca instantânea via GitHub API (sem espera de build do GitHub Pages)
+          const apiUrl = `https://api.github.com/repos/${usuario}/${repositorio}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
+          const res = await fetch(apiUrl, {
+            headers: { Accept: "application/vnd.github.raw+json" },
+            cache: "no-store"
+          });
+          if (res.ok) {
+            dadosLoja = await res.json();
+            renderizarTudo();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Fallback para dados.json local:", e);
+      }
+
+      // Fallback para o arquivo local do GitHub Pages
+      try {
+        const localRes = await fetch(`./dados.json?t=${Date.now()}`, { cache: "no-store" });
+        if (localRes.ok) {
+          dadosLoja = await localRes.json();
+        }
+      } catch (err) {
+        console.error("Erro ao carregar dados.json:", err);
+      }
+
+      renderizarTudo();
+    }
 
     function aplicarTemaLoja(loja) {
       const tema = TEMAS_LOJAS[loja];
@@ -739,40 +577,24 @@
       root.style.setProperty("--brand-btn-text", tema.btnText);
       root.style.setProperty("--brand-badge-bg", tema.badgeBg);
       root.style.setProperty("--brand-badge-text", tema.badgeText);
-
       bannerTitle.textContent = `Ofertas ${tema.nome}`;
-    }
-
-    function validarLink(url) {
-      if (!url || url === "Atualizar o codigo aqui") {
-        return "#";
-      }
-      return url;
-    }
-
-    function avisarSeNaoAtualizado(event, url) {
-      if (!url || url === "Atualizar o codigo aqui") {
-        event.preventDefault();
-        alert("Link ainda não atualizado no código ('Atualizar o codigo aqui').");
-      }
     }
 
     function renderizarProdutos() {
       const tema = TEMAS_LOJAS[lojaAtual];
-      const filtrados = PRODUTOS.filter((item) => {
+      const lista = Array.isArray(dadosLoja.produtos) ? dadosLoja.produtos : [];
+
+      const filtrados = lista.filter((item) => {
         const bateLoja = item.loja === lojaAtual;
-        const bateCategoria =
-          categoriaAtual === "Todos" || item.categoria === categoriaAtual;
-        const bateBusca = item.titulo
-          .toLowerCase()
-          .includes(termoBusca.toLowerCase());
+        const bateCategoria = categoriaAtual === "Todos" || item.categoria === categoriaAtual;
+        const bateBusca = (item.titulo || "").toLowerCase().includes(termoBusca.toLowerCase());
         return bateLoja && bateCategoria && bateBusca;
       });
 
       if (filtrados.length === 0) {
         productsGrid.innerHTML = `
           <div class="empty-state">
-            Nenhum produto encontrado em <strong>${tema.nome} > ${categoriaAtual}</strong>.
+            Nenhum produto cadastrado em <strong>${tema.nome} — ${categoriaAtual}</strong>.
           </div>
         `;
         return;
@@ -784,7 +606,7 @@
             !prod.imagem || prod.imagem === "Atualizar o codigo aqui"
               ? IMAGEM_PADRAO
               : prod.imagem;
-          const href = validarLink(prod.link);
+          const linkValido = prod.link && prod.link !== "Atualizar o codigo aqui";
 
           return `
             <article class="product-card">
@@ -794,8 +616,11 @@
               <div class="product-body">
                 <span class="product-cat-tag">${prod.categoria}</span>
                 <h3 class="product-title">${prod.titulo}</h3>
-                <a class="product-cta" href="${href}" target="_blank" rel="noopener noreferrer"
-                   onclick="avisarSeNaoAtualizado(event, '${prod.link}')">
+                <a class="product-cta"
+                   href="${linkValido ? prod.link : "#"}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   ${!linkValido ? `onclick="event.preventDefault(); alert('Link ainda não cadastrado no painel.');"` : ""}>
                   ${tema.ctaTexto}
                 </a>
               </div>
@@ -805,111 +630,75 @@
         .join("");
     }
 
-    // Eventos dos botões de lojas
-    document.querySelectorAll(".store-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document
-          .querySelectorAll(".store-btn")
-          .forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        lojaAtual = btn.dataset.store;
-        categoriaAtual = "Todos";
-        searchInput.value = "";
-        termoBusca = "";
-
-        document
-          .querySelectorAll(".cat-btn")
-          .forEach((c) => c.classList.remove("active"));
-        document
-          .querySelector('.cat-btn[data-category="Todos"]')
-          .classList.add("active");
-
-        aplicarTemaLoja(lojaAtual);
-        renderizarProdutos();
-      });
-    });
-
-    // Eventos das abas de categorias dentro da loja
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document
-          .querySelectorAll(".cat-btn")
-          .forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        categoriaAtual = btn.dataset.category;
-        renderizarProdutos();
-      });
-    });
-
-    // Evento da barra de pesquisa
-    searchInput.addEventListener("input", (e) => {
-      termoBusca = e.target.value;
-      renderizarProdutos();
-    });
-
-    // Renderizar botões do Modal "Quer se tornar afiliado?"
     function renderizarModalAfiliados() {
       const lista = document.getElementById("affiliateInviteList");
+      const convites = dadosLoja.convites || {};
       const botoes = [
-        {
-          id: "mercadolivre",
-          nome: "Afiliados Mercado Livre",
-          classe: "aff-ml",
-          icone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5l-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z"/></svg>`
-        },
-        {
-          id: "shopee",
-          nome: "Afiliados Shopee",
-          classe: "aff-shopee",
-          icone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z"/></svg>`
-        },
-        {
-          id: "aliexpress",
-          nome: "Afiliados AliExpress",
-          classe: "aff-ali",
-          icone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2h4v2h-4V5z"/></svg>`
-        },
-        {
-          id: "amazon",
-          nome: "Associados Amazon",
-          classe: "aff-amazon",
-          icone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.42 14.58C16.56 16.05 14.12 16.8 11.7 16.8c-3.32 0-6.31-1.23-8.57-3.27-.18-.16-.02-.38.2-.26 2.44 1.42 5.46 2.27 8.58 2.27 2.1 0 4.41-.44 6.53-1.34.32-.14.59.21.28.38z"/></svg>`
-        }
+        { id: "mercadolivre", nome: "Afiliados Mercado Livre", classe: "aff-ml" },
+        { id: "shopee", nome: "Afiliados Shopee", classe: "aff-shopee" },
+        { id: "aliexpress", nome: "Afiliados AliExpress", classe: "aff-ali" },
+        { id: "amazon", nome: "Associados Amazon", classe: "aff-amazon" }
       ];
 
       lista.innerHTML = botoes
         .map((b) => {
-          const linkOriginal = LINKS_CONVITE_AFILIADO[b.id];
-          const href = validarLink(linkOriginal);
+          const url = convites[b.id];
+          const valido = url && url !== "Atualizar o codigo aqui";
           return `
-            <a class="aff-brand-link ${b.classe}" href="${href}" target="_blank" rel="noopener noreferrer"
-               onclick="avisarSeNaoAtualizado(event, '${linkOriginal}')">
-              <span class="aff-brand-left">${b.icone} ${b.nome}</span>
-              <span>Cadastrar →</span>
+            <a class="aff-brand-link ${b.classe}"
+               href="${valido ? url : "#"}"
+               target="_blank"
+               rel="noopener noreferrer"
+               ${!valido ? `onclick="event.preventDefault(); alert('Link de convite ainda não cadastrado.');"` : ""}>
+              <span>${b.nome}</span>
+              <span>Cadastrar &rarr;</span>
             </a>
           `;
         })
         .join("");
     }
 
-    // Controle abrir/fechar Modal
-    const modal = document.getElementById("affiliateModal");
-    document.getElementById("openAffiliateModal").addEventListener("click", () => {
-      modal.classList.add("open");
-    });
-    document.getElementById("closeAffiliateModal").addEventListener("click", () => {
-      modal.classList.remove("open");
-    });
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+    function renderizarTudo() {
+      aplicarTemaLoja(lojaAtual);
+      renderizarProdutos();
+      renderizarModalAfiliados();
+    }
+
+    document.querySelectorAll(".store-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".store-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        lojaAtual = btn.dataset.store;
+        categoriaAtual = "Todos";
+        searchInput.value = "";
+        termoBusca = "";
+        document.querySelectorAll(".cat-btn").forEach((c) => c.classList.remove("active"));
+        document.querySelector('.cat-btn[data-category="Todos"]').classList.add("active");
+        aplicarTemaLoja(lojaAtual);
+        renderizarProdutos();
+      });
     });
 
-    // Inicialização
-    aplicarTemaLoja(lojaAtual);
-    renderizarProdutos();
-    renderizarModalAfiliados();
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaAtual = btn.dataset.category;
+        renderizarProdutos();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderizarProdutos();
+    });
+
+    const modal = document.getElementById("affiliateModal");
+    document.getElementById("openAffiliateModal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeAffiliateModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    carregarDadosEmTempoReal();
   </script>
 </body>
 </html>
