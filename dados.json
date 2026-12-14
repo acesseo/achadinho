@@ -2,10 +2,18 @@
   "convites": {
     "mercadolivre": "Atualizar o codigo aqui",
     "shopee": "Atualizar o codigo aqui",
-    "aliexpress": "Atualizar o codigo aqui",
-    "amazon": "Atualizar o codigo aqui"
+    "aliexpress": "Atualizar o codigo aqui"
   },
   "produtos": [
+    {
+      "id": "1797262802765",
+      "loja": "mercadolivre",
+      "categoria": "Eletrônicos",
+      "titulo": "Smartphone Motorola Edge 70 Fusion 5g - 256gb 12gb Ram, Camera 50mp Sony Lytia 710, Tela 1.5k Extreme Amoled 144hz - Grafite",
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_841810-MLA112453406592_062026-F.webp",
+      "link": "https://meli.la/1fCGzfp",
+      "preco": "R$2.989.00"
+    },
     {
       "id": "1797175958417",
       "loja": "mercadolivre",
