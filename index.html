@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Achadinhos Oficiais — Melhores Ofertas do Dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f3f4f6;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+
+      /* Cores dinâmicas da loja ativa (Padrão: Mercado Livre) */
+      --brand-primary: #FFE600;
+      --brand-primary-rgb: 255, 230, 0;
+      --brand-on-primary: #2D3277;
+      --brand-cta-bg: #2D3277;
+      --brand-cta-text: #FFE600;
+      --brand-cta-glow: rgba(45, 50, 119, 0.32);
+      --brand-badge-bg: #FFF9C4;
+      --brand-badge-text: #2D3277;
+      --brand-ring: #FFE600;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ================= FAIXA TOPO DE CREDIBILIDADE ================= */
+    .top-ticker {
+      background: #090d16;
+      color: #f9fafb;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseGreen 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* ================= CABEÇALHO HERO DE ACHADINHOS ================= */
+    header {
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #090d16 100%);
+      color: #ffffff;
+      padding: 24px 16px 38px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 230, 0, 0.14);
+      border: 1px solid rgba(255, 230, 0, 0.35);
+      color: #FFE600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    header h1 span {
+      color: #FFE600;
+    }
+
+    header p {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    /* ================= SELETOR DAS 3 LOJAS (ANIMADO) ================= */
+    .stores-wrapper {
+      max-width: 1120px;
+      margin: -24px auto 0;
+      padding: 0 14px;
+      width: 100%;
+      position: relative;
+      z-index: 20;
+    }
+
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .store-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 12px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .store-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+
+    .store-btn:hover::after {
+      left: 140%;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .store-btn:active {
+      transform: scale(0.96);
+    }
+
+    .store-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Cores oficiais solicitadas */
+    .store-btn[data-store="mercadolivre"] {
+      background: #FFE600;
+      color: #2D3277;
+    }
+
+    .store-btn[data-store="shopee"] {
+      background: #EE4D2D;
+      color: #ffffff;
+    }
+
+    .store-btn[data-store="aliexpress"] {
+      background: #E43225;
+      color: #ffffff;
+    }
+
+    .store-btn.active {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #0f172a;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.24);
+    }
+
+    .store-btn.active .active-check {
+      display: inline-flex;
+    }
+
+    .active-check {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: 0.72rem;
+    }
+
+    /* ================= CONTEÚDO PRINCIPAL ================= */
+    main {
+      max-width: 1120px;
+      margin: 20px auto 44px;
+      padding: 0 14px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .brand-banner {
+      background-color: var(--brand-primary);
+      color: var(--brand-on-primary);
+      padding: 18px 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(var(--brand-primary-rgb), 0.22);
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-banner-info h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-banner-info span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0.92;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 230px;
+      max-width: 360px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border-radius: 10px;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      background: #ffffff;
+      color: #111827;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      color: #6b7280;
+      pointer-events: none;
+    }
+
+    /* ================= BARRA DE CATEGORIAS ================= */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .categories-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-2px);
+      border-color: #9ca3af;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cat-btn.active {
+      background-color: var(--brand-primary);
+      color: var(--brand-on-primary);
+      border-color: var(--brand-primary);
+      box-shadow: 0 4px 12px rgba(var(--brand-primary-rgb), 0.35);
+    }
+
+    .items-counter {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    /* ================= GRADE DE PRODUTOS (ACHADINHOS) ================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      animation: cardFadeIn 0.35s ease both;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .achadinho-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #111827;
+      color: #FFE600;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      height: 205px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      position: relative;
+    }
+
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .product-cat-tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--brand-badge-bg);
+      color: var(--brand-badge-text);
+    }
+
+    .product-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-main);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ================= CAIXA DE PREÇO DO PRODUTO ================= */
+    .product-price-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 2px;
+    }
+
+    .product-price-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+
+    .product-price-value {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .product-price-fallback {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+
+    .product-price-note {
+      font-size: 0.73rem;
+      color: #b45309;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .product-price-time {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* ================= BOTÃO DE COMPRA ANIMADO ================= */
+    .product-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.01em;
+      background-color: var(--brand-cta-bg);
+      color: var(--brand-cta-text);
+      margin-top: 4px;
+      box-shadow: 0 4px 12px var(--brand-cta-glow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .product-cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-20deg);
+      animation: ctaShine 3.6s infinite;
+    }
+
+    @keyframes ctaShine {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .product-cta:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 18px var(--brand-cta-glow);
+    }
+
+    .product-cta:active {
+      transform: scale(0.96);
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .product-cta:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border: 1.5px dashed var(--border-color);
+    }
+
+    /* ================= MODAL DE AFILIADOS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeInModal 0.2s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.3);
+      animation: popModal 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .modal-card p {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .affiliate-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .aff-brand-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .aff-brand-link:hover {
+      transform: translateX(4px);
+      filter: brightness(1.04);
+    }
+
+    .aff-ml { background: #FFE600; color: #2D3277; }
+    .aff-shopee { background: #EE4D2D; color: #ffffff; }
+    .aff-ali { background: #E43225; color: #ffffff; }
+
+    /* ================= RODAPÉ + CONVITE DE AFILIADO ================= */
+    footer {
+      background: #0f172a;
+      color: #9ca3af;
+      padding: 28px 16px 32px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .footer-affiliate-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px 20px;
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-affiliate-text {
+      text-align: left;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .footer-affiliate-text strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .footer-affiliate-text span {
+      color: #cbd5e1;
+      font-size: 0.84rem;
+    }
+
+    .btn-affiliate-footer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .btn-affiliate-footer:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+    }
+
+    .btn-affiliate-footer:active {
+      transform: scale(0.96);
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      color: #94a3b8;
+    }
+
+    /* ================= RESPONSIVIDADE DISPOSITIVOS MÓVEIS ================= */
+    @media (max-width: 680px) {
+      header {
+        padding: 20px 14px 34px;
+      }
+
+      header h1 {
+        font-size: 1.48rem;
+      }
+
+      header p {
+        font-size: 0.88rem;
+      }
+
+      .stores-wrapper {
+        padding: 0 10px;
+        margin-top: -22px;
+      }
+
+      .stores-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .store-btn {
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 6px;
+        font-size: 0.82rem;
+        border-radius: 12px;
+        border-width: 2.5px;
+      }
+
+      .store-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .active-check {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 10px;
+        margin-top: 14px;
+      }
+
+      .brand-banner {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .brand-banner-info h2 {
+        font-size: 1.15rem;
+      }
+
+      .search-box {
+        max-width: 100%;
+        min-width: 100%;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .product-card {
+        border-radius: 13px;
+      }
+
+      .achadinho-ribbon {
+        font-size: 0.62rem;
+        padding: 3px 7px;
+        top: 8px;
+        left: 8px;
+      }
+
+      .product-img-wrap {
+        height: 148px;
+        padding: 12px;
+      }
+
+      .product-body {
+        padding: 10px;
+        gap: 6px;
+      }
+
+      .product-cat-tag {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+      }
+
+      .product-title {
+        font-size: 0.88rem;
+        -webkit-line-clamp: 2;
+      }
+
+      .product-price-box {
+        padding: 7px 8px;
+      }
+
+      .product-price-value {
+        font-size: 1.12rem;
+      }
+
+      .product-cta {
+        padding: 10px 8px;
+        font-size: 0.83rem;
+      }
+
+      .footer-affiliate-box {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-affiliate-text {
+        text-align: center;
+      }
+
+      .btn-affiliate-footer {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FAIXA SUPERIOR DE CREDIBILIDADE -->
+  <div class="top-ticker">
+    <span class="live-dot"></span>
+    <span>Vitrine de Achadinhos • Links Oficiais • Preços Atualizados</span>
+  </div>
+
+  <!-- CABEÇALHO FOCADO NO PÚBLICO -->
+  <header>
+    <div class="header-container">
+      <div class="hero-pill"> Curadoria Diária de Ofertas 🔥</div>
+      <h1>Os Melhores <span>Achadinhos</span> da Internet</h1>
+      <p>Toque na sua loja favorita abaixo, filtre por categoria e aproveite ofertas verificadas com entrega rápida.</p>
+    </div>
+  </header>
+
+  <!-- SELETOR DAS 3 LOJAS (MERCADO LIVRE, SHOPEE E ALIEXPRESS) -->
+  <div class="stores-wrapper">
+    <div class="stores-grid">
+      <button class="store-btn active" data-store="mercadolivre">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5l-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z"/></svg>
+        <span>Mercado Livre</span>
+        <span class="active-check">✓</span>
+      </button>
+
+      <button class="store-btn" data-store="shopee">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z"/></svg>
+        <span>Shopee</span>
+        <span class="active-check">✓</span>
+      </button>
+
+      <button class="store-btn" data-store="aliexpress">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2h4v2h-4V5z"/></svg>
+        <span>AliExpress</span>
+        <span class="active-check">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- VITRINE DE PRODUTOS -->
+  <main>
+    <section class="brand-banner">
+      <div class="brand-banner-info">
+        <h2 id="bannerTitle">Achadinhos Mercado Livre</h2>
+        <span>Ofertas selecionadas com redirecionamento direto para o app ou site oficial</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar achadinho nesta loja..." />
+        <span class="search-icon">🔍</span>
+      </div>
+    </section>
+
+    <div class="toolbar-row">
+      <nav class="categories-bar">
+        <button class="cat-btn active" data-category="Todos">Todos</button>
+        <button class="cat-btn" data-category="Eletrônicos">Eletrônicos</button>
+        <button class="cat-btn" data-category="Casa">Casa</button>
+        <button class="cat-btn" data-category="Utensílios">Utensílios</button>
+        <button class="cat-btn" data-category="Ferramentas">Ferramentas</button>
+      </nav>
+      <div class="items-counter" id="itemsCounter"></div>
+    </div>
+
+    <section class="products-grid" id="productsGrid">
+      <div class="empty-state">Carregando achadinhos...</div>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONVITE PARA AFILIADOS (ABERTO PELO RODAPÉ) -->
+  <div class="modal-overlay" id="affiliateModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAffiliateModal" aria-label="Fechar">&times;</button>
+      <h3>💰 Quer se tornar afiliado?</h3>
+      <p>Escolha uma das plataformas abaixo para fazer seu cadastro oficial pelo meu link de convite:</p>
+      <div class="affiliate-links-list" id="affiliateInviteList"></div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ COM CONVITE DE AFILIADO DISCRETO -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-affiliate-box">
+        <div class="footer-affiliate-text">
+          <strong>Quer divulgar produtos e ganhar comissões?</strong>
+          <span>Cadastre-se gratuitamente nos programas oficiais de afiliados.</span>
+        </div>
+        <button class="btn-affiliate-footer" id="openAffiliateModal">
+          <span>💰 Quer se tornar afiliado?</span>
+        </button>
+      </div>
+
+      <p class="footer-disclaimer">
+        Participamos dos programas de afiliados do Mercado Livre, Shopee e AliExpress. Ao comprar pelos links acima, podemos receber uma comissão sem custo adicional para você. Os preços exibidos são atualizados periodicamente e podem sofrer alteração no site oficial da loja.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO REPOSITÓRIO (acesseo/achadinho)
+    // =========================================================================
+    const GITHUB_CONFIG = {
+      usuario: "acesseo",
+      repositorio: "achadinho",
+      branch: "main"
+    };
+
+    // Paleta oficial solicitada:
+    // Mercado Livre: #FFE600 (RGB: 255, 230, 0)
+    // Shopee: #EE4D2D
+    // AliExpress: #E43225
+    const TEMAS_LOJAS = {
+      mercadolivre: {
+        nome: "Mercado Livre",
+        primary: "#FFE600",
+        primaryRgb: "255, 230, 0",
+        onPrimary: "#2D3277",
+        ctaBg: "#FFE600",
+        ctaText: "#2D3277",
+        ctaGlow: "rgba(255, 230, 0, 0.45)",
+        badgeBg: "#FFF9C4",
+        badgeText: "#2D3277",
+        ctaTexto: "Ver no Mercado Livre"
+      },
+      shopee: {
+        nome: "Shopee",
+        primary: "#EE4D2D",
+        primaryRgb: "238, 77, 45",
+        onPrimary: "#ffffff",
+        ctaBg: "#EE4D2D",
+        ctaText: "#ffffff",
+        ctaGlow: "rgba(238, 77, 45, 0.38)",
+        badgeBg: "#FFE8E3",
+        badgeText: "#C83214",
+        ctaTexto: "Ver na Shopee"
+      },
+      aliexpress: {
+        nome: "AliExpress",
+        primary: "#E43225",
+        primaryRgb: "228, 50, 37",
+        onPrimary: "#ffffff",
+        ctaBg: "#E43225",
+        ctaText: "#ffffff",
+        ctaGlow: "rgba(228, 50, 37, 0.38)",
+        badgeBg: "#FEECEB",
+        badgeText: "#B91C1C",
+        ctaTexto: "Ver no AliExpress"
+      }
+    };
+
+    const IMAGEM_PADRAO =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <rect width="300" height="300" fill="#f3f4f6"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="14" font-weight="bold">Sem Foto</text>
+        </svg>`
+      );
+
+    let dadosLoja = {
+      convites: {},
+      produtos: []
+    };
+
+    let lojaAtual = "mercadolivre";
+    let categoriaAtual = "Todos";
+    let termoBusca = "";
+
+    const productsGrid = document.getElementById("productsGrid");
+    const bannerTitle = document.getElementById("bannerTitle");
+    const searchInput = document.getElementById("searchInput");
+    const itemsCounter = document.getElementById("itemsCounter");
+
+    async function carregarDadosEmTempoReal() {
+      const { usuario, repositorio, branch } = GITHUB_CONFIG;
+      try {
+        const apiUrl = `https://api.github.com/repos/${usuario}/${repositorio}/contents/dados.json?ref=${branch}&t=${Date.now()}`;
+        const res = await fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github.raw+json" },
+          cache: "no-store"
+        });
+        if (res.ok) {
+          dadosLoja = await res.json();
+          renderizarTudo();
+          return;
+        }
+      } catch (e) {
+        console.warn("Fallback para dados.json local:", e);
+      }
+
+      try {
+        const localRes = await fetch(`./dados.json?t=${Date.now()}`, { cache: "no-store" });
+        if (localRes.ok) {
+          dadosLoja = await localRes.json();
+        }
+      } catch (err) {
+        console.error("Erro ao carregar dados.json:", err);
+      }
+
+      renderizarTudo();
+    }
+
+    function aplicarTemaLoja(loja) {
+      const tema = TEMAS_LOJAS[loja];
+      const root = document.documentElement;
+      root.style.setProperty("--brand-primary", tema.primary);
+      root.style.setProperty("--brand-primary-rgb", tema.primaryRgb);
+      root.style.setProperty("--brand-on-primary", tema.onPrimary);
+      root.style.setProperty("--brand-cta-bg", tema.ctaBg);
+      root.style.setProperty("--brand-cta-text", tema.ctaText);
+      root.style.setProperty("--brand-cta-glow", tema.ctaGlow);
+      root.style.setProperty("--brand-badge-bg", tema.badgeBg);
+      root.style.setProperty("--brand-badge-text", tema.badgeText);
+      bannerTitle.textContent = `Achadinhos ${tema.nome}`;
+    }
+
+    function montarBlocoPreco(prod) {
+      const temPreco = prod.preco && typeof prod.preco === "string" && prod.preco.trim();
+
+      if (!temPreco) {
+        return `
+          <div class="product-price-box">
+            <div class="product-price-label">Oferta Oficial</div>
+            <div class="product-price-fallback">Conferir valor na loja</div>
+          </div>
+        `;
+      }
+
+      const notaHtml = prod.preco_nota
+        ? `<div class="product-price-note">${prod.preco_nota}</div>`
+        : "";
+
+      const tempoHtml = prod.preco_atualizado
+        ? `<div class="product-price-time">Atualizado em ${prod.preco_atualizado}</div>`
+        : "";
+
+      return `
+        <div class="product-price-box">
+          <div class="product-price-label">Por apenas</div>
+          <div class="product-price-value">${prod.preco}</div>
+          ${notaHtml}
+          ${tempoHtml}
+        </div>
+      `;
+    }
+
+    function renderizarProdutos() {
+      const tema = TEMAS_LOJAS[lojaAtual];
+      const lista = Array.isArray(dadosLoja.produtos) ? dadosLoja.produtos : [];
+
+      const filtrados = lista.filter((item) => {
+        const bateLoja = item.loja === lojaAtual;
+        const bateCategoria = categoriaAtual === "Todos" || item.categoria === categoriaAtual;
+        const bateBusca = (item.titulo || "").toLowerCase().includes(termoBusca.toLowerCase());
+        return bateLoja && bateCategoria && bateBusca;
+      });
+
+      itemsCounter.textContent = `${filtrados.length} ${filtrados.length === 1 ? "achadinho" : "achadinhos"}`;
+
+      if (filtrados.length === 0) {
+        productsGrid.innerHTML = `
+          <div class="empty-state">
+            Nenhum achadinho encontrado em <strong>${tema.nome} — ${categoriaAtual}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      productsGrid.innerHTML = filtrados
+        .map((prod) => {
+          const imgSrc =
+            !prod.imagem || prod.imagem === "Atualizar o codigo aqui"
+              ? IMAGEM_PADRAO
+              : prod.imagem;
+          const linkValido = prod.link && prod.link !== "Atualizar o codigo aqui";
+          const blocoPreco = montarBlocoPreco(prod);
+
+          return `
+            <article class="product-card">
+              <span class="achadinho-ribbon">🔥 Achadinho</span>
+              <div class="product-img-wrap">
+                <img src="${imgSrc}" alt="${prod.titulo}" loading="lazy" onerror="this.src='${IMAGEM_PADRAO}'" />
+              </div>
+              <div class="product-body">
+                <span class="product-cat-tag">${prod.categoria}</span>
+                <h3 class="product-title">${prod.titulo}</h3>
+                ${blocoPreco}
+                <a class="product-cta"
+                   href="${linkValido ? prod.link : "#"}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   ${!linkValido ? `onclick="event.preventDefault(); alert('Link ainda não cadastrado no painel.');"` : ""}>
+                  <span>${tema.ctaTexto}</span>
+                  <span class="cta-arrow">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderizarModalAfiliados() {
+      const lista = document.getElementById("affiliateInviteList");
+      const convites = dadosLoja.convites || {};
+      const botoes = [
+        { id: "mercadolivre", nome: "Afiliados Mercado Livre", classe: "aff-ml" },
+        { id: "shopee", nome: "Afiliados Shopee", classe: "aff-shopee" },
+        { id: "aliexpress", nome: "Afiliados AliExpress", classe: "aff-ali" }
+      ];
+
+      lista.innerHTML = botoes
+        .map((b) => {
+          const url = convites[b.id];
+          const valido = url && url !== "Atualizar o codigo aqui";
+          return `
+            <a class="aff-brand-link ${b.classe}"
+               href="${valido ? url : "#"}"
+               target="_blank"
+               rel="noopener noreferrer"
+               ${!valido ? `onclick="event.preventDefault(); alert('Link de convite ainda não cadastrado.');"` : ""}>
+              <span>${b.nome}</span>
+              <span>Cadastrar &rarr;</span>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    function renderizarTudo() {
+      aplicarTemaLoja(lojaAtual);
+      renderizarProdutos();
+      renderizarModalAfiliados();
+    }
+
+    document.querySelectorAll(".store-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".store-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        lojaAtual = btn.dataset.store;
+        categoriaAtual = "Todos";
+        searchInput.value = "";
+        termoBusca = "";
+        document.querySelectorAll(".cat-btn").forEach((c) => c.classList.remove("active"));
+        document.querySelector('.cat-btn[data-category="Todos"]').classList.add("active");
+        aplicarTemaLoja(lojaAtual);
+        renderizarProdutos();
+      });
+    });
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaAtual = btn.dataset.category;
+        renderizarProdutos();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderizarProdutos();
+    });
+
+    const modal = document.getElementById("affiliateModal");
+    document.getElementById("openAffiliateModal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeAffiliateModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    carregarDadosEmTempoReal();
+  </script>
+</body>
+</html>
